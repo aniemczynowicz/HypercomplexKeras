@@ -116,7 +116,13 @@ class HyperConv2D(layers.Layer):
         #self.kernel = tf.concat([[self.add_weight(shape=kernel_shape, \
         #                                          initializer=self.initializer, trainable=True,)] for i in range(self.algebra_dim)],0)
             
-        self.kernel = tf.Variable(tf.concat([[self.initializer(shape=kernel_shape, dtype=tf.dtypes.float32)] for i in range(self.algebra_dim)],0), trainable=True, name="HyperKernel")
+        self.kernel = self.add_weight(
+            name="HyperKernel",
+            shape=(self.algebra_dim,) + kernel_shape,
+            initializer=self.initializer,
+            trainable=True,
+            dtype=self.dtype
+        )
         
         if self.use_bias:
             self.bias = self.add_weight(
